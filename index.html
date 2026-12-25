@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad, Angie</title>
+<meta name="description" content="Tengo algo para ti. Toca para abrir tu tarjeta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andres1439.github.io/tarjeta-para-angie/">
+<meta property="og:image" content="https://andres1439.github.io/tarjeta-para-angie/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarjeta ciruela con una corona navideña">
+<meta property="og:title" content="Feliz Navidad, Angie 🎄">
+<meta property="og:description" content="Tengo algo para ti. Toca para abrir tu tarjeta.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<style>
+:root{--noche:#14263f;--pino:#552b5d;--nieve:#f5f8f6;--rojo:#6f3a78;--oro:#e0ad4b;--tinta:#1b2a3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--tinta);font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:19px;line-height:1.6;overflow-x:hidden}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+[hidden]{display:none!important}
+.portada{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:76px 16px 24px;overflow:hidden}
+.libro{position:relative;display:grid;width:min(440px,100%);min-height:560px;perspective:2200px;perspective-origin:left center;transition:transform 1.4s cubic-bezier(.45,0,.25,1)}
+.hoja{grid-area:1/1;position:relative;display:grid;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.4s cubic-bezier(.45,0,.25,1),opacity .4s}
+.cara{border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;min-width:0}
+.frente{box-shadow:0 14px 40px #0005}
+.reverso{position:absolute;inset:0;transform:rotateY(180deg)}
+.roja{background:var(--rojo);color:var(--nieve);padding:14px}
+.papelera{background:var(--nieve);padding:40px 34px;display:flex;flex-direction:column;justify-content:center}
+.ultima{cursor:default}
+.frente{position:relative}
+.flecha,#sonido{background:none;border:0;padding:10px;width:44px;height:44px;color:inherit;cursor:pointer}
+.flecha{position:absolute;right:18px;bottom:16px;z-index:2}
+.flecha svg,#sonido svg{display:block;width:24px;height:24px;margin:0;transition:transform .25s}
+.atras{right:auto;left:18px}
+.papelera>.flecha{color:var(--rojo)}
+.reverso .flecha{opacity:.65}.vista>.flecha{opacity:.6}
+.flecha:hover,.flecha:focus-visible{opacity:1!important}
+.flecha:hover svg{transform:translateX(4px)}.atras:hover svg{transform:translateX(-4px)}
+.chica{display:none}
+#sonido{position:fixed;right:12px;bottom:10px;z-index:6;color:var(--nieve);opacity:.7}#sonido:hover{opacity:1}
+#sonido[aria-pressed=true] .raya{display:none}
+.papelera>*{opacity:0;transform:translateY(12px)}
+.vista>*{opacity:1;transform:none;transition:opacity .7s,transform .7s;transition-delay:calc(.4s + var(--n)*.35s)}
+.papelera p{margin:0 0 16px}
+.marco{height:100%;border:1.5px solid var(--oro);border-radius:3px;padding:24px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.marco svg{display:block;width:min(250px,64%);margin:0 auto 22px}
+h1{font-size:clamp(40px,11vw,56px);line-height:1.02;font-weight:400;font-style:italic;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(30px,7vw,42px);line-height:1.12;font-weight:400;font-style:italic;color:var(--rojo);margin:0 0 18px;text-wrap:balance}
+.nombre{font-size:25px;font-style:italic;line-height:1.3;margin:0 0 22px;text-wrap:balance}
+.abrir{display:inline-block;border:0;cursor:pointer;font:inherit;background:var(--nieve);color:var(--rojo);font-weight:700;padding:11px 26px;border-radius:99px;text-decoration:none}
+.abrir:hover{background:var(--oro);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+@media(min-width:940px){.libro{width:min(540px,45vw)}.abierto{transform:translateX(50%)}}
+@media(max-width:939px){.chica{display:block}.papelera{padding-bottom:68px!important}.pasada{opacity:0;transition:transform 1.4s cubic-bezier(.45,0,.25,1),opacity .4s .75s}.papelera{padding:32px 24px}}
+.papel{position:relative;background:var(--rojo);padding:8px;border-radius:5px;margin-top:22px}
+.mono{position:absolute;left:50%;top:-20px;width:62px;margin-left:-31px;z-index:1;pointer-events:none}
+.foto{display:block;border-radius:2px;overflow:hidden;background:#f3f3f3}
+.foto img{display:block;width:100%;height:auto}
+.papelera .pista{font-size:16px;text-align:center;margin:12px 0 0}
+.luz{animation:luz 2.4s ease-in-out infinite alternate}.luz:nth-of-type(2n){animation-delay:-1.2s}
+@keyframes luz{from{opacity:.45}to{opacity:1}}
+.rollo{overflow:auto;background:#f3f3f3}.rollo img{display:block;width:100%;min-width:820px;height:auto}
+.guia{position:absolute;top:0;left:0;width:100%;height:70px;pointer-events:none}
+.caja{align-self:center;background:none;border:0;padding:0;width:200px;cursor:pointer}
+.caja svg{display:block;width:100%;overflow:visible}
+.sale{opacity:0;transform:translateY(30px) scale(.5);transform-origin:100px 125px;transition:transform 1s .3s cubic-bezier(.2,1.5,.4,1),opacity .4s .3s}
+.tapita{transform-origin:170px 114px;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.caja:hover .tapita{transform:rotate(3deg)}
+.abre .tapita,.abre:hover .tapita{transform:translate(46px,2px) rotate(40deg)}
+.abre .sale{opacity:1;transform:translate(-22px,-56px)}
+.dice{min-height:96px;margin-top:14px;text-align:center}.dice p{margin:0}
+.lista{list-style:none;margin:4px 0 20px;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1f5b4c33}
+.lista b{color:var(--rojo)}.lista .pronto{color:#a32c3b}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.luz{animation:none}.sale,.tapita,.libro,.hoja,.pasada,.vista>*{transition:none}#nieve{display:none}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<svg class="guia" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 8q100 60 200 0q100 60 200 0q100 60 200 0q100 60 200 0q100 60 200 0q100 60 200 0" fill="none" stroke="#5fae93" stroke-width="2"/><circle class="luz" cx="25" cy="28" r="6" fill="#e0ad4b"/><circle class="luz" cx="75" cy="43" r="6" fill="#e2606f"/><circle class="luz" cx="125" cy="43" r="6" fill="#f5f8f6"/><circle class="luz" cx="175" cy="28" r="6" fill="#5fae93"/><circle class="luz" cx="225" cy="28" r="6" fill="#e0ad4b"/><circle class="luz" cx="275" cy="43" r="6" fill="#e2606f"/><circle class="luz" cx="325" cy="43" r="6" fill="#f5f8f6"/><circle class="luz" cx="375" cy="28" r="6" fill="#5fae93"/><circle class="luz" cx="425" cy="28" r="6" fill="#e0ad4b"/><circle class="luz" cx="475" cy="43" r="6" fill="#e2606f"/><circle class="luz" cx="525" cy="43" r="6" fill="#f5f8f6"/><circle class="luz" cx="575" cy="28" r="6" fill="#5fae93"/><circle class="luz" cx="625" cy="28" r="6" fill="#e0ad4b"/><circle class="luz" cx="675" cy="43" r="6" fill="#e2606f"/><circle class="luz" cx="725" cy="43" r="6" fill="#f5f8f6"/><circle class="luz" cx="775" cy="28" r="6" fill="#5fae93"/><circle class="luz" cx="825" cy="28" r="6" fill="#e0ad4b"/><circle class="luz" cx="875" cy="43" r="6" fill="#e2606f"/><circle class="luz" cx="925" cy="43" r="6" fill="#f5f8f6"/><circle class="luz" cx="975" cy="28" r="6" fill="#5fae93"/><circle class="luz" cx="1025" cy="28" r="6" fill="#e0ad4b"/><circle class="luz" cx="1075" cy="43" r="6" fill="#e2606f"/><circle class="luz" cx="1125" cy="43" r="6" fill="#f5f8f6"/><circle class="luz" cx="1175" cy="28" r="6" fill="#5fae93"/></svg>
+<main id="pagina" class="portada">
+  <div class="libro" id="libro">
+    <!-- TEXTOS: cambia aquí lo que dice cada hoja -->
+    <div class="hoja"><div class="cara frente roja"><div class="marco"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="104" r="68" fill="none" stroke="#143f35" stroke-width="34"/><circle cx="110" cy="104" r="68" fill="none" stroke="#3f8a72" stroke-width="22" stroke-dasharray="13 7"/><circle class="luz" cx="62" cy="56" r="8" fill="#c23b4b"/><circle class="luz" cx="110" cy="36" r="8" fill="#e0ad4b"/><circle class="luz" cx="158" cy="56" r="8" fill="#c23b4b"/><circle class="luz" cx="178" cy="104" r="8" fill="#f5f8f6"/><circle class="luz" cx="42" cy="104" r="8" fill="#f5f8f6"/><circle class="luz" cx="58" cy="148" r="8" fill="#e0ad4b"/><circle class="luz" cx="162" cy="148" r="8" fill="#e0ad4b"/><path d="M110 172C84 142 50 152 58 174s30 16 52-2zM110 172c26-30 60-20 52 2s-30 16-52-2z" fill="#e0ad4b"/><path d="M104 174l-18 38h15l9-26 9 26h15l-18-38z" fill="#c08d30"/><circle cx="110" cy="172" r="10" fill="#f0c670"/></svg><h1>Feliz Navidad</h1><p class="nombre">Para Angie</p><button class="abrir">Abrir tarjeta</button></div></div>
+      <div class="cara reverso roja"><button class="flecha atras" style="--n:3" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="marco"><svg viewBox="0 0 230 180" aria-hidden="true"><g transform="translate(4 0)"><path d="M12 92h70v44a24 24 0 0 1-24 24H36a24 24 0 0 1-24-24z" fill="#c23b4b"/><path d="M82 102h8a14 14 0 0 1 0 32h-8" fill="none" stroke="#c23b4b" stroke-width="8"/><path d="M12 112h70" stroke="#f5f8f6" stroke-width="4" stroke-dasharray="6 6"/><rect x="24" y="80" width="17" height="14" rx="4" fill="#f5f8f6"/><rect x="46" y="77" width="17" height="17" rx="4" fill="#fff"/><path class="luz" d="M34 66q-9-12 0-23t0-22M58 66q-9-12 0-23t0-22" fill="none" stroke="#f5f8f6" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(118 0)"><path d="M12 92h70v44a24 24 0 0 1-24 24H36a24 24 0 0 1-24-24z" fill="#e0ad4b"/><path d="M82 102h8a14 14 0 0 1 0 32h-8" fill="none" stroke="#e0ad4b" stroke-width="8"/><path d="M12 112h70" stroke="#f5f8f6" stroke-width="4" stroke-dasharray="6 6"/><rect x="24" y="80" width="17" height="14" rx="4" fill="#f5f8f6"/><rect x="46" y="77" width="17" height="17" rx="4" fill="#fff"/><path class="luz" d="M34 66q-9-12 0-23t0-22M58 66q-9-12 0-23t0-22" fill="none" stroke="#f5f8f6" stroke-width="4" stroke-linecap="round"/></g><path d="M6 168h218" stroke="#f5f8f6" stroke-width="5" stroke-linecap="round"/></svg><p class="nombre">Un saludo después de tiempo</p></div></div></div>
+    <div class="hoja"><div class="cara frente papelera"><h2 style="--n:0">Hola, Angie:</h2>
+        <p style="--n:1">Feliz Navidad. Espero que estés muy bien y que pases una noche bonita, con los tuyos y algo rico en la mesa.</p>
+        <p style="--n:2">Ya no hablamos tan seguido, pero valoro mucho las conversaciones que tuvimos cuando coincidimos en el trabajo. Por eso quería saludarte.</p><button class="flecha atras chica" style="--n:3" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="flecha" style="--n:3" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="cara reverso roja"><button class="flecha atras" style="--n:3" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="marco"><svg viewBox="0 0 230 170" aria-hidden="true"><path d="M45 118L88 44l54 30 48-46" fill="none" stroke="#f5f8f6" stroke-width="2" stroke-dasharray="4 6"/><path class="luz" transform="translate(45 118) scale(1.3)" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#e0ad4b"/><path class="luz" transform="translate(88 44) scale(1.7)" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f5f8f6"/><path class="luz" transform="translate(142 74) scale(1.3)" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#e0ad4b"/><path class="luz" transform="translate(190 28) scale(1.9)" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f5f8f6"/><path d="M0 160q58-34 115-8t115-8v26H0z" fill="#f5f8f6"/></svg><p class="nombre">Hay conversaciones que se recuerdan con gusto</p></div></div></div>
+    <div class="hoja"><div class="cara frente papelera ultima"><h2 style="--n:0">Tu regalo de hoy</h2><p style="--n:1">Un detalle sencillo, para ti:</p>
+        <button class="caja" id="caja" style="--n:2" aria-label="Abrir la caja"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="34" y="112" width="132" height="82" fill="#c23b4b"/><rect x="88" y="112" width="24" height="82" fill="#e0ad4b"/><g class="tapita"><path d="M100 86C74 40 32 48 40 70s38 24 60 16zM100 86c26-46 68-38 60-16s-38 24-60 16z" fill="#e0ad4b"/><rect x="24" y="84" width="152" height="30" rx="3" fill="#a32c3b"/><rect x="88" y="84" width="24" height="30" fill="#f0c670"/></g><path class="sale" d="M100 84l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#e0ad4b"/></svg></button>
+        <div class="dice" style="--n:3" aria-live="polite"><p id="toca">Toca la caja para abrirlo</p><p id="amistad" hidden><strong>Mis mejores deseos y una conversación pendiente.</strong> Cuando quieras, nos ponemos al día. ¡Feliz Navidad, Angie!</p></div><button class="flecha atras chica" style="--n:3" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  </div>
+</main>
+<button id="sonido" hidden aria-pressed="true" aria-label="Música" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="raya" d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<script>
+// Música de cajita: "We Wish You a Merry Christmas" y "Noche de paz", de dominio público
+var musica=(function(){
+  var T={C:0,D:2,E:4,F:5,G:7,A:9,B:11},ctx,sale,prox,cola=[],vez=0,b=document.getElementById('sonido');
+  var piezas=[
+   {t:.36,c:3,o:2,m:'G1 C+1 C+.5 D+.5 C+.5 B.5 A1 A1 A1 D+1 D+.5 E+.5 D+.5 C+.5 B1 G1 G1 E+1 E+.5 F+.5 E+.5 D+.5 C+1 A1 G.5 G.5 A1 D+1 B1 C+2 G1 C+1 C+1 C+1 B2 B1 C+1 B1 A1 G2 D+1 E+1 D+1 C+1 G+1 G1 G.5 G.5 A1 D+1 B1 C+2',a:'CCFGGCFGCCGFGCCGC'},
+   {t:.56,c:3,m:'G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 D+2 D+1 B3 C+2 C+1 G3 A2 A1 C+1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 C+1.5 B.5 A1 G1.5 A.5 G1 E3 D+2 D+1 F+1.5 D+.5 B1 C+3 E+3 C+1.5 G.5 E1 G1.5 F.5 D1 C3 C3',a:'CCCCGGCCFFCCFFCCGGCCCGCC'}];
+  var acordes={C:[48,55,60,64],F:[53,57,60,65],G:[43,55,59,62]};
+  function arma(p){
+    var r=[],x=p.o||0;
+    p.m.split(' ').forEach(function(s){var q=/^([A-G])(\+?)([\d.]+)$/.exec(s);r.push([x*p.t,72+T[q[1]]+(q[2]?12:0),.2]);x+=+q[3]});
+    p.a.split('').forEach(function(l,i){var h=acordes[l];for(var n=0;n<p.c;n++)r.push([(i*p.c+n)*p.t,h[n?1+(n-1)%3:0],n?.05:.1])});
+    r.sort(function(u,v){return u[0]-v[0]});
+    return {n:r,d:x*p.t};
+  }
+  function toca(t,m,v){
+    var f=440*Math.pow(2,(m-69)/12);
+    [[1,1,1.8],[2,.35,1],[4,.12,.4]].forEach(function(h){
+      var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*h[0];
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*h[1],t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+h[2]);
+      o.connect(g);g.connect(sale);o.start(t);o.stop(t+h[2]+.05);
+    });
+  }
+  function llena(){
+    if(ctx.state!=='running')return;
+    while(prox<ctx.currentTime+3||(cola.length&&cola[0][0]<ctx.currentTime+3)){
+      if(!cola.length){var p=arma(piezas[vez++%piezas.length]),ini=prox;cola=p.n.map(function(n){return [ini+n[0],n[1],n[2]]});prox=ini+p.d+1.2}
+      if(cola[0][0]>=ctx.currentTime+3)break;
+      var n=cola.shift();toca(Math.max(n[0],ctx.currentTime),n[1],n[2]);
+    }
+  }
+  b.onclick=function(){
+    var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+    if(on)ctx.resume().then(llena);else ctx.suspend();
+  };
+  return {arma:function(){return piezas.map(arma)},empieza:function(){
+    if(ctx)return;var K=window.AudioContext||window.webkitAudioContext;if(!K)return;
+    ctx=new K();sale=ctx.createDynamicsCompressor();var g=ctx.createGain();g.gain.value=.7;sale.connect(g);
+    musica.oido=ctx.createAnalyser();g.connect(musica.oido);musica.oido.connect(ctx.destination);musica.ctx=ctx;
+    prox=ctx.currentTime+.3;b.hidden=false;ctx.resume().then(llena);setInterval(llena,500);
+  }};
+})();
+(function(){
+  var $=function(i){return document.getElementById(i)},libro=$('libro');
+  var hojas=[].slice.call(libro.children),n=hojas.length,k=0,girando=false;
+  function pinta(mueve){
+    libro.classList.toggle('abierto',k>0);
+    hojas.forEach(function(h,i){
+      h.classList.toggle('pasada',i<k);
+      h.style.transform=i<k?'rotateY(-180deg)':'none';
+      h.style.zIndex=i===mueve?50:(i<k?i+1:n-i);
+      var f=h.children[0],r=h.children[1];
+      f.inert=i!==k;if(r)r.inert=i!==k-1;
+      if(i===k)f.classList.add('vista');
+    });
+  }
+  function ir(p){
+    if(girando||p<0||p>=n||p===k)return;
+    if(!k)musica.empieza();var m=Math.min(p,k);k=p;girando=true;pinta(m);
+    setTimeout(function(){girando=false;pinta(-1)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1450);
+  }
+  hojas.forEach(function(h){
+    h.children[0].onclick=function(e){if(e.target.closest('.caja'))return;ir(e.target.closest('.atras')?k-1:k+1)};
+    if(h.children[1])h.children[1].onclick=function(){ir(k-1)};
+  });
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')ir(k+1);if(e.key==='ArrowLeft')ir(k-1);
+  });
+  var x0=null,y0;
+  libro.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  libro.addEventListener('touchend',function(e){
+    if(x0===null)return;var x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)ir(k+(x<0?1:-1));
+  });
+  pinta(-1);
+  $('caja').onclick=function(){$('caja').classList.add('abre');$('toca').hidden=true;$('amistad').hidden=false};
+})();
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var c=document.getElementById('nieve'),x=c.getContext('2d'),w,h,f=[];
+  function t(){w=c.width=innerWidth;h=c.height=innerHeight}
+  t();addEventListener('resize',t);
+  for(var i=0;i<70;i++)f.push({x:Math.random(),y:Math.random()*h,r:1+Math.random()*2.4,v:.3+Math.random()*.8,p:Math.random()*6});
+  (function d(){x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.75)';
+    f.forEach(function(s){s.y+=s.v;s.p+=.01;if(s.y>h+4){s.y=-4;s.x=Math.random()}
+      x.beginPath();x.arc(s.x*w+Math.sin(s.p)*14,s.y,s.r,0,7);x.fill()});
+    requestAnimationFrame(d)})();
+})();
+</script>
+</body>
+</html>
